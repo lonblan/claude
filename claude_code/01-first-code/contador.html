@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contador</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+      color: #831843;
+    }
+    .contador {
+      text-align: center;
+      background: #fff;
+      padding: 2rem 3rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(219, 39, 119, 0.2);
+    }
+    #valor {
+      font-size: 4rem;
+      font-weight: bold;
+      margin: 1rem 0;
+    }
+    button {
+      font-size: 1.25rem;
+      padding: 0.5rem 1.25rem;
+      margin: 0 0.25rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #ec4899;
+      color: #fff;
+    }
+    button:hover { background: #db2777; }
+    #reiniciar { background: #f9a8d4; color: #831843; }
+    #reiniciar:hover { background: #f472b6; }
+  </style>
+</head>
+<body>
+  <div class="contador">
+    <h1>Contador</h1>
+    <div id="valor">0</div>
+    <button id="restar">−</button>
+    <button id="reiniciar">Reiniciar</button>
+    <button id="sumar">+</button>
+  </div>
+
+  <script>
+    let cuenta = 0;
+    const valor = document.getElementById('valor');
+
+    function actualizar() {
+      valor.textContent = cuenta;
+    }
+
+    document.getElementById('sumar').addEventListener('click', () => {
+      cuenta++;
+      actualizar();
+    });
+
+    document.getElementById('restar').addEventListener('click', () => {
+      cuenta--;
+      actualizar();
+    });
+
+    document.getElementById('reiniciar').addEventListener('click', () => {
+      cuenta = 0;
+      actualizar();
+    });
+  </script>
+</body>
+</html>
