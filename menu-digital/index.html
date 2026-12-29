@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menú · Plaza Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F2F4F0;--surface:#fff;--sunk:#E8ECE6;--ink:#1B211D;--muted:#5D6862;--line:#D6DCD4;--accent:#1D6A4F;--accent-soft:#E1EEE7;--on-accent:#fff;--ok:#2A7A4A;--warn:#9C6410;--warn-soft:#F7EDD9;--bad:#B0322A;--bad-soft:#F7E1DE;--ok-soft:#E2F1E7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'IBM Plex Sans',system-ui,sans-serif;padding-bottom:90px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h2{font-size:1.2rem}
+h3{font-size:1rem}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:1.3rem}
+header small{color:var(--muted)}
+main{max-width:920px;margin:0 auto;padding:14px 14px 40px;display:grid;gap:14px}
+.sec{display:grid;gap:10px}
+.muted{color:var(--muted);font-size:.9rem}
+.bad{color:var(--bad)}
+.promos{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.promo{min-width:240px;background:linear-gradient(135deg,var(--accent),#14503B);color:var(--on-accent);border-radius:12px;padding:14px;display:grid;gap:4px}
+.promo b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem}
+.promo em{font-style:normal;font-weight:600;opacity:.95}
+.mis{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px}
+.mis-h{display:flex;justify-content:space-between;gap:8px}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;list-style:none;padding:0;margin:0;font-size:.78rem;color:var(--muted);text-align:center}
+.track li{border-top:4px solid var(--line);padding-top:6px}
+.track li.hecho{border-color:var(--accent);color:var(--ink);font-weight:600}
+.filtros{display:grid;gap:10px;position:sticky;top:58px;background:var(--bg);padding:6px 0;z-index:5}
+input[type=search],input.nota,select,textarea{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.cat-h{grid-column:1/-1;margin-top:8px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:110px 1fr}
+.item .img{width:110px;height:100%;min-height:96px;object-fit:cover;display:block;background:var(--sunk)}
+.item .txt{padding:12px;display:grid;gap:4px;align-content:space-between}
+.item p{margin:0;color:var(--muted);font-size:.87rem}
+.item.off{opacity:.55}
+.it-pie{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.it-pie b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.agot{font-size:.8rem;background:var(--bad-soft);color:var(--bad);padding:3px 9px;border-radius:999px;font-weight:600}
+.add{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600}
+.ctl{display:flex;align-items:center;gap:6px}
+.ctl button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700;font-size:1rem}
+.ctl button:disabled{opacity:.4}
+.ctl span{min-width:24px;text-align:center;font-weight:700}
+.vacio{text-align:center;color:var(--muted);padding:20px}
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;justify-content:space-between;align-items:center;background:var(--accent);color:var(--on-accent);border:0;border-radius:14px;padding:15px 18px;font-size:1rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.barra b{font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem}
+.sheet{position:fixed;inset:0;z-index:30;display:grid;align-items:end;justify-items:center}
+.sheet[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(10,14,12,.5)}
+.panel{position:relative;background:var(--surface);width:min(620px,100%);max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;display:grid;gap:12px}
+.ph{display:flex;justify-content:space-between;align-items:center}
+.linea{border-bottom:1px solid var(--line);padding:10px 0;display:grid;gap:6px}
+.l-top,.l-bot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.link{background:none;border:0;color:var(--bad);cursor:pointer;text-decoration:underline;padding:4px}
+.resumen{display:grid;gap:4px;font-variant-numeric:tabular-nums}
+.r{display:flex;justify-content:space-between}
+.r.total{font-family:'Bricolage Grotesque',sans-serif;font-size:1.3rem;font-weight:700;border-top:1px solid var(--line);padding-top:8px}
+.r.ok{color:var(--ok)}
+.campo{display:grid;gap:4px}
+.campo span{font-size:.85rem;color:var(--muted)}
+.grande{padding:14px;border-radius:12px;border:0;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1.05rem;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 12px;border-radius:8px;cursor:pointer}
+.toast{padding:12px 16px;border-radius:10px;background:var(--ink);color:var(--bg);margin-top:8px;font-size:.92rem}
+.toast.err{background:var(--bad);color:#fff}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(480px,calc(100% - 32px))}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="negocio">Plaza Café</h1><small id="mesaTxt"></small>
+</header>
+<main>
+  <section id="misPedidos" class="sec" hidden></section>
+  <section id="promos" class="sec" hidden></section>
+  <div class="filtros">
+    <input id="buscar" type="search" placeholder="Buscar en el menú…" aria-label="Buscar">
+    <div class="cats" id="cats"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<button id="verPedido" class="barra" hidden></button>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="scrim" data-cerrar></div>
+  <div class="panel" role="dialog" aria-label="Tu pedido">
+    <div class="ph"><h2>Tu pedido</h2><button class="btn" data-cerrar>Cerrar</button></div>
+    <div id="lineas"></div>
+    <div id="resumen" class="resumen"></div>
+    <label class="campo" id="mesaCampo"><span>Mesa</span><select id="mesaSel"></select></label>
+    <label class="campo"><span>Nota para cocina (opcional)</span><textarea id="notaGen" rows="2"></textarea></label>
+    <button id="enviar" class="grande">Enviar pedido a cocina</button>
+  </div>
+</div>
+<div id="toast" aria-live="polite"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>window.MODO = 'cliente';</script>
+<script src="datos.js"></script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+let E = leerEstado();
+const params = new URLSearchParams(location.search);
+let mesa = parseInt(params.get('mesa'), 10) || 0;
+let cat = 'Todas', busq = '';
+let carrito = JSON.parse(localStorage.getItem('plazacafe-carrito') || '[]');
+const guardarCarro = () => localStorage.setItem('plazacafe-carrito', JSON.stringify(carrito));
+const misIds = () => JSON.parse(localStorage.getItem('plazacafe-mis-pedidos') || '[]');
+const prodDe = c => E.productos.find(p => p.codigo === c);
+const maxQ = p => p.controlaStock ? Math.max(0, p.stock) : Infinity;
+const lineasCarro = () => carrito.map(l => ({...l, nota: l.nota || '', p: prodDe(l.codigo)})).filter(l => l.p && l.p.activo);
+function resumenCarro(){
+  const items = lineasCarro().map(l => ({codigo:l.codigo, precio:l.p.precio, q:l.q}));
+  const promo = mejorPromo(items, E.promociones, E.cfg);
+  return {items, promo, t: calcularTotales(items, promo, E.cfg)};
+}
+
+function renderMis(){
+  const peds = misIds().map(id => E.pedidos.find(p => p.id === id)).filter(Boolean).slice(-3).reverse();
+  const sec = $('#misPedidos');
+  sec.hidden = !peds.length;
+  if (!peds.length){ sec.innerHTML = ''; return; }
+  const pasos = ['nuevo','preparando','listo','entregado'];
+  sec.innerHTML = '<h2>Mis pedidos</h2>' + peds.map(p => {
+    const idx = pasos.indexOf(p.estado);
+    const trk = p.estado === 'cancelado' ? '<p class="bad">Pedido cancelado</p>'
+      : `<ol class="track">${pasos.map((s, i) => `<li class="${(i <= idx || p.estado === 'cobrado') ? 'hecho' : ''}">${ESTADOS[s].txt}</li>`).join('')}</ol>`;
+    return `<article class="mis"><div class="mis-h"><b>Pedido #${p.numero}</b><span class="muted">Mesa ${p.mesa} · ${money(p.total)}</span></div>${trk}</article>`;
+  }).join('');
+}
+
+function renderPromos(){
+  const act = E.promociones.filter(p => p.activa);
+  const sec = $('#promos');
+  sec.hidden = !act.length;
+  if (!act.length){ sec.innerHTML = ''; return; }
+  sec.innerHTML = '<h2>Promociones</h2><div class="promos">' + act.map(p => {
+    const v = p.tipo === 'porcentaje' ? `${p.valor}% de descuento` : `${money(p.valor)} de descuento`;
+    const a = p.codigo && prodDe(p.codigo) ? ` en ${esc(prodDe(p.codigo).nombre)}` : ' en todo el pedido';
+    return `<article class="promo"><b>${esc(p.titulo)}</b><span>${esc(p.descripcion)}</span><em>${v}${a}</em></article>`;
+  }).join('') + '</div>';
+}
+
+function renderCats(){
+  const cats = ['Todas', ...new Set(E.productos.filter(p => p.activo).map(p => p.categoria))];
+  $('#cats').innerHTML = cats.map(c => `<button class="chip" aria-pressed="${c === cat}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+}
+
+function renderGrid(){
+  let lista = E.productos.filter(p => p.activo);
+  if (cat !== 'Todas') lista = lista.filter(p => p.categoria === cat);
+  if (busq) lista = lista.filter(p => (p.nombre + ' ' + p.categoria + ' ' + p.descripcion).toLowerCase().includes(busq));
+  lista.sort((a, b) => a.categoria.localeCompare(b.categoria, 'es') || a.nombre.localeCompare(b.nombre, 'es'));
+  let html = '', ult = null;
+  for (const p of lista){
+    if (cat === 'Todas' && p.categoria !== ult){ ult = p.categoria; html += `<h2 class="cat-h">${esc(ult)}</h2>`; }
+    const en = carrito.find(l => l.codigo === p.codigo);
+    const n = en ? en.q : 0;
+    const agot = maxQ(p) <= 0;
+    const ctl = agot ? '<span class="agot">Agotado</span>'
+      : n ? `<div class="ctl"><button data-menos="${esc(p.codigo)}" aria-label="Quitar uno">−</button><span>${n}</span><button data-mas="${esc(p.codigo)}" aria-label="Agregar uno" ${n >= maxQ(p) ? 'disabled' : ''}>+</button></div>`
+      : `<button class="add" data-mas="${esc(p.codigo)}">Agregar</button>`;
+    html += `<article class="item${agot ? ' off' : ''}">
+      <img class="img" src="${imagenProducto(p)}" alt="${esc(p.nombre)}" loading="lazy">
+      <div class="txt"><div><h3>${esc(p.nombre)}</h3><p>${esc(p.descripcion || p.categoria)}</p></div>
+      <div class="it-pie"><b>${money(p.precio)}</b>${ctl}</div></div></article>`;
+  }
+  $('#grid').innerHTML = html || '<p class="vacio">No encontramos productos con ese filtro.</p>';
+}
+
+function renderBarra(){
+  const n = carrito.reduce((a, l) => a + l.q, 0);
+  const b = $('#verPedido');
+  b.hidden = !n;
+  if (n){ const {t} = resumenCarro(); b.innerHTML = `<span>Ver pedido · ${n} ${n === 1 ? 'producto' : 'productos'}</span><b>${money(t.total)}</b>`; }
+}
+
+function renderSheet(){
+  const {promo, t} = resumenCarro();
+  const lin = lineasCarro();
+  $('#lineas').innerHTML = lin.length ? lin.map(l => `<div class="linea">
+      <div class="l-top"><b>${esc(l.p.nombre)}</b><span>${money(l.p.precio * l.q)}</span></div>
+      <div class="l-bot"><div class="ctl"><button data-menos="${esc(l.codigo)}">−</button><span>${l.q}</span><button data-mas="${esc(l.codigo)}" ${l.q >= maxQ(l.p) ? 'disabled' : ''}>+</button></div>
+      <button class="link" data-quitar="${esc(l.codigo)}">Quitar</button></div>
+      <input class="nota" data-nota="${esc(l.codigo)}" placeholder="Nota (sin azúcar, sin hielo…)" value="${esc(l.nota)}" maxlength="120">
+    </div>`).join('') : '<p class="vacio">Tu pedido está vacío. Agrega productos del menú.</p>';
+  const pct = E.cfg.impuesto;
+  $('#resumen').innerHTML = `
+    <div class="r"><span>Productos</span><span>${money(t.bruto)}</span></div>
+    ${t.desc ? `<div class="r ok"><span>Promoción: ${esc(promo.titulo)}</span><span>−${money(t.desc)}</span></div>` : ''}
+    ${pct && t.impuesto ? `<div class="r"><span>${esc(E.cfg.impuestoNombre)} ${pct}%${E.cfg.preciosIncluyen ? ' (incluido)' : ''}</span><span>${money(t.impuesto)}</span></div>` : ''}
+    <div class="r total"><span>Total</span><span>${money(t.total)}</span></div>`;
+  const mc = $('#mesaCampo'), ms = $('#mesaSel');
+  mc.hidden = !!mesa;
+  if (!mesa && ms.options.length !== E.cfg.mesas + 1){
+    ms.innerHTML = '<option value="">Elige tu mesa</option>' + Array.from({length: E.cfg.mesas}, (_, i) => `<option value="${i + 1}">Mesa ${i + 1}</option>`).join('');
+  }
+  $('#enviar').disabled = !lin.length;
+}
+
+function cambiarQ(cod, d){
+  E = leerEstado();
+  const p = prodDe(cod);
+  if (!p) return;
+  const l = carrito.find(x => x.codigo === cod);
+  const nq = (l ? l.q : 0) + d;
+  if (nq > maxQ(p)){ toast(`Solo quedan ${maxQ(p)} de ${p.nombre}`, true); return; }
+  if (nq <= 0) carrito = carrito.filter(x => x.codigo !== cod);
+  else if (l) l.q = nq;
+  else carrito.push({codigo:cod, q:nq, nota:''});
+  guardarCarro();
+  render();
+}
+
+function render(){
+  E = leerEstado();
+  $('#negocio').textContent = E.cfg.negocio;
+  $('#mesaTxt').textContent = mesa ? `Mesa ${mesa}` : 'Menú digital';
+  renderMis(); renderPromos(); renderCats(); renderGrid(); renderBarra();
+  if (!$('#sheet').hidden) renderSheet();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  const mas = t.closest('[data-mas]'), menos = t.closest('[data-menos]'), quitar = t.closest('[data-quitar]');
+  const catB = t.closest('[data-cat]');
+  if (mas) return cambiarQ(mas.dataset.mas, 1);
+  if (menos) return cambiarQ(menos.dataset.menos, -1);
+  if (quitar) return cambiarQ(quitar.dataset.quitar, -999);
+  if (catB){ cat = catB.dataset.cat; return render(); }
+  if (t.closest('[data-cerrar]')) return $('#sheet').hidden = true;
+});
+document.addEventListener('change', e => {
+  if (e.target.dataset.nota !== undefined){
+    const l = carrito.find(x => x.codigo === e.target.dataset.nota);
+    if (l){ l.nota = e.target.value.trim(); guardarCarro(); }
+  }
+});
+$('#buscar').addEventListener('input', e => { busq = e.target.value.trim().toLowerCase(); renderGrid(); });
+$('#verPedido').onclick = () => { renderSheet(); $('#sheet').hidden = false; };
+
+$('#enviar').onclick = async () => {
+  const m = mesa || parseInt($('#mesaSel').value, 10);
+  if (!m) return toast('Elige tu mesa para enviar el pedido', true);
+  const btn = $('#enviar');
+  btn.disabled = true;
+  try{
+    const lineas = carrito.map(l => ({codigo:l.codigo, q:l.q, nota:l.nota || ''}));
+    const p = await enviarPedido(lineas, m, $('#notaGen').value.trim());
+    const ids = misIds(); ids.push(p.id);
+    localStorage.setItem('plazacafe-mis-pedidos', JSON.stringify(ids.slice(-10)));
+    carrito = []; guardarCarro();
+    $('#notaGen').value = '';
+    $('#sheet').hidden = true;
+    toast(`Pedido #${p.numero} enviado. ¡Gracias!`);
+  }catch(err){
+    toast(err.message, true);
+  }
+  btn.disabled = false;
+  E = leerEstado();
+  render();
+};
+
+alCambiar(render);
+misIds().forEach(escucharPedido);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+rules_version = '2';
+
+// Reglas de Firestore para el menú digital.
+// Antes de publicar: reemplaza UID_DEL_DUENO por el UID del usuario del dueño
+// (Authentication → Usuarios → columna 'KKq9RnJFk0VYRbNUFImPNrN3oxs2').
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esDueno() {
+      return request.auth != null && request.auth.uid == 'RzPqbso889QXDGudDYi42gH6jdp1';
+    }
+    function esSesion() {
+      return request.auth != null;   // incluye sesiones anónimas de los clientes
+    }
+
+    // Menú, inventario, promociones y contador de pedidos
+    match /menu/estado {
+      allow read: if true;
+      allow write: if esDueno();
+      // Un cliente solo puede aumentar en 1 el contador al crear un pedido
+      allow update: if esSesion()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['contador'])
+        && request.resource.data.contador == resource.data.contador + 1;
+    }
+
+    // Pedidos
+    match /pedidos/{pedidoId} {
+      // Cada cliente puede leer su propio pedido por id, pero no listar todos
+      allow get: if true;
+      allow list: if esDueno();
+
+      allow create: if esSesion()
+        && request.resource.data.estado == 'nuevo'
+        && request.resource.data.stockDescontado == false
+        && request.resource.data.numero is int
+        && request.resource.data.mesa is int
+        && request.resource.data.mesa >= 1 && request.resource.data.mesa <= 50
+        && request.resource.data.items is list
+        && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 50
+        && request.resource.data.total is number && request.resource.data.total >= 0;
+
+      allow update, delete: if esDueno();
+    }
+  }
+}
