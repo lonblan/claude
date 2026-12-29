@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aprende Claude Code</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --card: #ffffff;
+      --text: #2b2521;
+      --muted: #6d625a;
+      --accent: #c96442;
+      --accent-soft: #f6e6dd;
+      --code-bg: #2b2521;
+      --code-text: #f7efe6;
+      --border: #e7ded4;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #1d1a17;
+        --card: #272320;
+        --text: #f3ece4;
+        --muted: #b3a79b;
+        --accent: #e58a6b;
+        --accent-soft: #3a2b24;
+        --code-bg: #120f0d;
+        --code-text: #f3ece4;
+        --border: #3d3630;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #1d1a17;
+      --card: #272320;
+      --text: #f3ece4;
+      --muted: #b3a79b;
+      --accent: #e58a6b;
+      --accent-soft: #3a2b24;
+      --code-bg: #120f0d;
+      --code-text: #f3ece4;
+      --border: #3d3630;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+    header {
+      padding: 48px 0 32px;
+      text-align: center;
+    }
+    header h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin: 0 0 8px; }
+    header h1 span { color: var(--accent); }
+    header p { color: var(--muted); margin: 0; font-size: 1.1rem; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 12px 0;
+      display: flex;
+      gap: 8px 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: var(--accent); }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 24px 0;
+    }
+    section h2 { margin-top: 0; font-size: 1.5rem; }
+    section h2 .num {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 8px;
+      padding: 2px 10px;
+      font-size: 1rem;
+      margin-right: 6px;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.92rem;
+      position: relative;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    p code, li code {
+      background: var(--accent-soft);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+    .copy {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .steps { counter-reset: step; list-style: none; padding: 0; }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 44px;
+      margin-bottom: 18px;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+    td:first-child code { white-space: nowrap; }
+
+    .prompt {
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+    .prompt small { color: var(--muted); display: block; margin-bottom: 4px; }
+
+    .tip {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 24px 0 48px;
+    }
+    footer a { color: var(--accent); }
+
+    @media (max-width: 560px) {
+      section { padding: 18px; }
+      th:nth-child(2), td:nth-child(2) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="wrap">
+  <h1>Aprende <span>Claude Code</span></h1>
+  <p>Una guía sencilla para empezar a usar Claude desde tu terminal</p>
+</header>
+
+<nav>
+  <ul class="wrap">
+    <li><a href="#que-es">¿Qué es?</a></li>
+    <li><a href="#instalar">Instalar</a></li>
+    <li><a href="#primeros-pasos">Primeros pasos</a></li>
+    <li><a href="#comandos">Comandos</a></li>
+    <li><a href="#prompts">Ejemplos</a></li>
+    <li><a href="#consejos">Consejos</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <section id="que-es">
+    <h2><span class="num">1</span>¿Qué es Claude Code?</h2>
+    <p>
+      <strong>Claude Code</strong> es una herramienta de Anthropic que te permite conversar con Claude
+      directamente desde la <strong>terminal</strong>. Claude puede leer tus archivos, explicarte código,
+      escribir cambios, ejecutar comandos y ayudarte a depurar errores, todo dentro de la carpeta
+      de tu proyecto.
+    </p>
+    <p>
+      También está disponible como aplicación de escritorio, en la web (claude.ai/code) y como extensión
+      para VS Code y JetBrains.
+    </p>
+  </section>
+
+  <section id="instalar">
+    <h2><span class="num">2</span>Instalación</h2>
+    <p>Necesitas tener <code>Node.js</code> instalado. Luego, en tu terminal, ejecuta:</p>
+    <pre><code>npm install -g @anthropic-ai/claude-code</code><button class="copy">Copiar</button></pre>
+    <p>Verifica que se instaló correctamente:</p>
+    <pre><code>claude --version</code><button class="copy">Copiar</button></pre>
+  </section>
+
+  <section id="primeros-pasos">
+    <h2><span class="num">3</span>Primeros pasos</h2>
+    <ol class="steps">
+      <li>
+        <strong>Entra a la carpeta de tu proyecto.</strong>
+        <pre><code>cd ruta/a/tu/proyecto</code><button class="copy">Copiar</button></pre>
+      </li>
+      <li>
+        <strong>Inicia Claude.</strong>
+        <pre><code>claude</code><button class="copy">Copiar</button></pre>
+        La primera vez te pedirá iniciar sesión con tu cuenta de Claude.
+      </li>
+      <li>
+        <strong>Escribe lo que necesitas en lenguaje natural.</strong>
+        Por ejemplo: <em>"Explícame qué hace este proyecto"</em>.
+      </li>
+      <li>
+        <strong>Revisa y aprueba.</strong>
+        Cuando Claude quiera modificar un archivo o ejecutar un comando, te pedirá permiso.
+        Tú siempre tienes el control.
+      </li>
+    </ol>
+  </section>
+
+  <section id="comandos">
+    <h2><span class="num">4</span>Comandos útiles</h2>
+    <p>Dentro de la sesión de Claude, estos comandos empiezan con <code>/</code>:</p>
+    <table>
+      <thead>
+        <tr><th>Comando</th><th>¿Para qué sirve?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>/help</code></td><td>Muestra la ayuda y la lista de comandos.</td></tr>
+        <tr><td><code>/init</code></td><td>Crea un archivo <code>CLAUDE.md</code> con la descripción de tu proyecto.</td></tr>
+        <tr><td><code>/clear</code></td><td>Limpia la conversación actual y empieza de cero.</td></tr>
+        <tr><td><code>/compact</code></td><td>Resume la conversación para liberar espacio sin perder el hilo.</td></tr>
+        <tr><td><code>/model</code></td><td>Cambia el modelo de Claude que estás usando.</td></tr>
+        <tr><td><code>/exit</code></td><td>Cierra Claude Code.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="prompts">
+    <h2><span class="num">5</span>Ejemplos de lo que puedes pedirle</h2>
+    <div class="prompt">
+      <small>Entender un proyecto</small>
+      "Explícame la estructura de este proyecto y qué hace cada carpeta."
+    </div>
+    <div class="prompt">
+      <small>Corregir un error</small>
+      "Al ejecutar <code>npm start</code> aparece este error: [pega el error]. ¿Qué lo causa y cómo lo arreglo?"
+    </div>
+    <div class="prompt">
+      <small>Crear algo nuevo</small>
+      "Crea una página de contacto con un formulario de nombre, correo y mensaje. Usa HTML y CSS sencillos."
+    </div>
+    <div class="prompt">
+      <small>Mejorar código</small>
+      "Revisa <code>app.js</code> y propón mejoras de legibilidad sin cambiar su comportamiento."
+    </div>
+    <div class="prompt">
+      <small>Revisar cambios</small>
+      "Revisa los cambios de este commit y dime si hay algún error evidente."
+    </div>
+  </section>
+
+  <section id="consejos">
+    <h2><span class="num">6</span>Consejos para sacarle provecho</h2>
+    <ul>
+      <li><strong>Sé específico.</strong> "Haz el botón azul y centrado" funciona mejor que "mejora el diseño".</li>
+      <li><strong>Da contexto.</strong> Menciona qué archivo, qué objetivo y qué ya intentaste.</li>
+      <li><strong>Pide un plan primero</strong> en tareas grandes: "Antes de tocar nada, dime qué archivos cambiarías".</li>
+      <li><strong>Usa <code>CLAUDE.md</code></strong> para guardar reglas del proyecto, como el estilo de código o los comandos para probarlo.</li>
+      <li><strong>Revisa siempre</strong> lo que Claude propone antes de aceptarlo, especialmente cambios que borran o mueven archivos.</li>
+    </ul>
+    <div class="tip">
+      <strong>Recuerda:</strong> Claude es muy útil, pero puede equivocarse. Pruébalo y lee el código
+      que genera, como lo harías con el trabajo de cualquier colega.
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>Documentación oficial: <a href="https://docs.claude.com/en/docs/claude-code" target="_blank" rel="noopener">docs.claude.com</a></p>
+</footer>
+
+<script>
+  // Botones "Copiar" para los bloques de código
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code').innerText;
+      try {
+        navigator.clipboard.writeText(code).then(function () {
+          btn.textContent = '¡Copiado!';
+          setTimeout(function () { btn.textContent = 'Copiar'; }, 1500);
+        });
+      } catch (e) {
+        btn.textContent = 'Error';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
